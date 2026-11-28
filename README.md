@@ -1,7 +1,7 @@
 # SolWhale Watch
 
 Open-source, read-only Solana whale-movement scanner. It reads **real finalized blocks**
-from a public Solana RPC, finds large SOL and SPL-token transfers, prices them with the
+from a Solana RPC endpoint, finds large SOL and SPL-token transfers, prices them with the
 free Jupiter lite price API, and writes a JSONL feed, a markdown summary and a
 self-contained HTML report (`out/`).
 
@@ -50,7 +50,7 @@ valued. Stablecoins (USDC/USDT/PYUSD) are priced at $1 (a convention, not a Jupi
 ## Honest limitations
 - Heuristic: swaps, internal moves between one entity's own accounts, and DEX routing can appear as transfers.
 - No wallet labels (exchange/fund names) are bundled; add your own mapping if you have verified ones.
-- Scans a window of recent slots on a public RPC; throughput is ~1 block per 1-3 s, so it is a sampler, not a full indexer. A free-tier keyed RPC or a geyser feed is needed for complete coverage.
+- Scans a window of recent slots on a free RPC endpoint; throughput is ~1 block per 1-3 s, so it is a sampler, not a full indexer. A free-tier keyed RPC or a geyser feed is needed for complete coverage.
 - No alerting transport (Telegram/Discord) yet by design; alerts are written to a local file.
 - Read-only: no wallet, signing, approvals, or deposits anywhere in the code.
 
