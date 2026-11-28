@@ -63,10 +63,6 @@ valued. Stablecoins (USDC/USDT/PYUSD) are priced at $1 (a convention, not a Jupi
 
 Tips are voluntary and support open-source tools; no perks or returns.
 
-SOL (Solana): `AqonEmRNsrRY3tSimigHpj2zYRgAZEJy9H6HtvQxNEg6`
-
-<img src="assets/tip-sol-qr.png" alt="QR code for the SOL tip address" width="160">
-
-Optional EVM: `0x8e0cdEf77A8e9514ae9408e524ed397F5Ea764ae`
+Tip addresses are being updated. Please don't send anything right now; new addresses will be posted shortly.
 
 Tip page: https://solwhalelabs.github.io/solwhale-watch/tip/
