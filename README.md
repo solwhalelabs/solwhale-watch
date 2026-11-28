@@ -1,0 +1,60 @@
+# SolWhale Watch
+
+Open-source, read-only Solana whale-movement scanner. It reads **real finalized blocks**
+from a public Solana RPC, finds large SOL and SPL-token transfers, prices them with the
+free Jupiter lite price API, and writes a JSONL feed, a markdown summary and a
+self-contained HTML report (`out/`).
+
+**Status: MVP / prototype (v0.1).**
+
+## Licence
+
+MIT License, Copyright (c) 2026 sks1578. See [LICENSE](LICENSE).
+
+## Quick start
+```bash
+python3 whalewatch.py --slots 20 --min-usd 100000 --out out   # one scan (operator-only if priced)
+python3 whalewatch.py --price-source none --slots 20 --out out  # on-chain fields only, no USD
+python3 whalewatch.py --watch --slots 10 --min-usd 250000      # loop, appends out/alerts.log
+python3 -m unittest discover -s tests                          # unit tests
+```
+Python 3.9+, standard library only. No API key required. Generated reports land in `out/`, which is gitignored; do not force-add it.
+
+## Data sources (all free)
+| Source | Use | Key? |
+|---|---|---|
+| `https://api.mainnet-beta.solana.com` (public RPC) | `getSlot`, `getBlock` | none (rate-limited; heavy calls like `getTokenLargestAccounts` return 429) |
+| Jupiter lite price API `lite-api.jup.ag/price/v3` (Jupiter also documents keyless `api.jup.ag`; lite host is being phased out) | USD prices for **operator-only** local reports | none |
+| Optional: any free-tier RPC (e.g. Helius free plan) | faster, higher limits | key in env `SOLANA_RPC_URL` only, never in repo |
+
+## Data terms and published prices
+
+Local reports that price tokens with the Jupiter price API are **for the operator only**. Jupiter's [SDK & API License Agreement](https://developers.jup.ag/docs/legal/sdk-api-license-agreement) clause 3.2(d) forbids selling, leasing, sharing, transferring or sublicensing the API, SDK, or any content obtained through the API to a third party unless Jupiter authorises it in writing. Do not commit `out/` or republish Jupiter-derived USD prices as a public feed or dashboard.
+
+Committed examples in this repository are **synthetic fixtures**, not live Jupiter output.
+
+A public dashboard (roadmap item 2) needs either written consent (Jupiter refers to `info@jup.ag` in clause 2.4) or a terms-compatible price source. Free options checked on 28 Nov 2026 (Asia/Nicosia):
+
+- **DefiLlama** ([Terms of Use](https://defillama.com/terms), effective 24 June 2025, clause 8): you may not republish the data in any form without permission, and commercial exploitation needs prior written consent. This is not a redistribution licence.
+- **GeckoTerminal / CoinGecko** keyless API ([API Terms](https://www.coingecko.com/en/api_terms), [keyless docs](https://docs.coingecko.com/docs/keyless-public-api)): you may build a product that *displays* data with the required attribution; selling, redistributing or syndicating API access needs a custom or Enterprise licence. Better suited to an attributed public *display* than Jupiter, but not a blanket right to republish a price feed.
+- **Pyth**: the free plan is view-only and has no API access. Redistribution rights are described for paid Pyth Pro, not the free tier ([products & pricing](https://app.pyth.com/products)). Site terms also restrict extracting price data from the Pyth website.
+
+Until one of those is agreed in writing or a clearly permitted source is wired in, do not ship Jupiter-priced pages to the public. Use `--price-source none` for on-chain-only reports that are safer to share.
+
+## How events are detected
+Per successful transaction (vote/stake txs skipped): the largest net SOL (or token) outflow
+and largest net inflow are paired; the smaller of the two is the amount. Token amounts are
+valued only when Jupiter returns a price; unpriced tokens are skipped and counted, never
+valued. Stablecoins (USDC/USDT/PYUSD) are priced at $1 (a convention, not a Jupiter quote).
+
+## Honest limitations
+- Heuristic: swaps, internal moves between one entity's own accounts, and DEX routing can appear as transfers.
+- No wallet labels (exchange/fund names) are bundled; add your own mapping if you have verified ones.
+- Scans a window of recent slots on a public RPC; throughput is ~1 block per 1-3 s, so it is a sampler, not a full indexer. A free-tier keyed RPC or a geyser feed is needed for complete coverage.
+- No alerting transport (Telegram/Discord) yet by design; alerts are written to a local file.
+- Read-only: no wallet, signing, approvals, or deposits anywhere in the code.
+
+## Roadmap (grant milestones)
+1. Wallet profile view (balances + recent PnL for an address)
+2. Persistent store + public dashboard (static site) with daily whale stats (not with Jupiter prices; see Data terms)
+3. Optional webhook alerts, labelled-entity list contributed by community

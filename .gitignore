@@ -1,0 +1,13 @@
+out/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.key
+*.pem
+node_modules/
+.venv/
+venv/
+id.json
+*-keypair.json
+*keypair*.json
