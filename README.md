@@ -23,7 +23,7 @@ Python 3.9+, standard library only. No API key required. Generated reports land 
 ## Data sources (all free)
 | Source | Use | Key? |
 |---|---|---|
-| `https://api.mainnet-beta.solana.com` (public RPC) | `getSlot`, `getBlock` | none (rate-limited; heavy calls like `getTokenLargestAccounts` return 429) |
+| `https://api.mainnet-beta.solana.com` (Solana RPC) | `getSlot`, `getBlock` | none (rate-limited; heavy calls like `getTokenLargestAccounts` return 429) |
 | Jupiter lite price API `lite-api.jup.ag/price/v3` (Jupiter also documents keyless `api.jup.ag`; lite host is being phased out) | USD prices for **operator-only** local reports | none |
 | Optional: any free-tier RPC (e.g. Helius free plan) | faster, higher limits | key in env `SOLANA_RPC_URL` only, never in repo |
 
@@ -33,13 +33,13 @@ Local reports that price tokens with the Jupiter price API are **for the operato
 
 Committed examples in this repository are **synthetic fixtures**, not live Jupiter output.
 
-A public dashboard (roadmap item 2) needs either written consent (Jupiter refers to `info@jup.ag` in clause 2.4) or a terms-compatible price source. Free options checked on 28 Nov 2026 (Asia/Nicosia):
+A hosted dashboard (roadmap item 2) needs either written consent (Jupiter refers to `info@jup.ag` in clause 2.4) or a terms-compatible price source. Free options checked on 28 Nov 2026 (Asia/Nicosia):
 
 - **DefiLlama** ([Terms of Use](https://defillama.com/terms), effective 24 June 2025, clause 8): you may not republish the data in any form without permission, and commercial exploitation needs prior written consent. This is not a redistribution licence.
 - **GeckoTerminal / CoinGecko** keyless API ([API Terms](https://www.coingecko.com/en/api_terms), [keyless docs](https://docs.coingecko.com/docs/keyless-public-api)): you may build a product that *displays* data with the required attribution; selling, redistributing or syndicating API access needs a custom or Enterprise licence. Better suited to an attributed public *display* than Jupiter, but not a blanket right to republish a price feed.
 - **Pyth**: the free plan is view-only and has no API access. Redistribution rights are described for paid Pyth Pro, not the free tier ([products & pricing](https://app.pyth.com/products)). Site terms also restrict extracting price data from the Pyth website.
 
-Until one of those is agreed in writing or a clearly permitted source is wired in, do not ship Jupiter-priced pages to the public. Use `--price-source none` for on-chain-only reports that are safer to share.
+Until one of those is agreed in writing or a clearly permitted source is wired in, do not ship Jupiter-priced pages on the site. Use `--price-source none` for on-chain-only reports that are safer to share.
 
 ## How events are detected
 Per successful transaction (vote/stake txs skipped): the largest net SOL (or token) outflow
@@ -56,7 +56,7 @@ valued. Stablecoins (USDC/USDT/PYUSD) are priced at $1 (a convention, not a Jupi
 
 ## Roadmap (grant milestones)
 1. Wallet profile view (balances + recent PnL for an address)
-2. Persistent store + public dashboard (static site) with daily whale stats (not with Jupiter prices; see Data terms)
+2. Persistent store + hosted dashboard (static site) with daily whale stats (not with Jupiter prices; see Data terms)
 3. Optional webhook alerts, labelled-entity list contributed by community
 
 ## Support / Tip jar

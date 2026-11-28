@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SolWhale Watch - open-source Solana whale-movement scanner.
 
-Pulls REAL finalized blocks from a public Solana JSON-RPC endpoint, extracts large
+Pulls REAL finalized blocks from a Solana JSON-RPC endpoint, extracts large
 SOL and SPL-token balance movements, prices tokens with the free Jupiter lite price
 API, and writes events.jsonl + summary.md + report.html.
 
@@ -252,13 +252,13 @@ def resolve_rpc(cli_rpc):
 
 
 def rpc_label(url):
-    return "public RPC" if url == DEFAULT_RPC else "custom RPC"
+    return "Solana RPC" if url == DEFAULT_RPC else "custom RPC"
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--rpc", default=None,
-                    help="RPC URL. Defaults to env SOLANA_RPC_URL, else the public Solana RPC. Never commit a keyed URL.")
+                    help="RPC URL. Defaults to env SOLANA_RPC_URL, else the default Solana RPC. Never commit a keyed URL.")
     ap.add_argument("--slots", type=int, default=20, help="number of recent finalized slots to scan")
     ap.add_argument("--min-usd", type=float, default=100_000,
                     help="USD threshold when --price-source jupiter (ignored for none)")
