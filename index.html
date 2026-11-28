@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>SolWhale Watch: open-source Solana whale-movement scanner</title>
+  <meta name="description" content="Open-source, read-only Solana whale-movement scanner. It reads finalized blocks from a public RPC and finds large SOL and SPL-token transfers. MVP v0.1. Not financial advice.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://solwhalelabs.github.io/solwhale-watch/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SolWhale Labs">
+  <meta property="og:title" content="SolWhale Watch: open-source Solana whale-movement scanner">
+  <meta property="og:description" content="Read-only scanner for large SOL and SPL-token transfers in finalized Solana blocks. MIT licence. Not financial advice.">
+  <meta property="og:url" content="https://solwhalelabs.github.io/solwhale-watch/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script src="assets/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/swl.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://solwhalelabs.github.io/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g1)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#what">What it does</a>
+        <a href="#quick-start">Quick start</a>
+        <a href="#limits">Limitations</a>
+        <a href="#reports">Reports</a>
+        <a href="https://github.com/solwhalelabs/solwhale-watch">GitHub</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme" hidden><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+        <a class="btn btn-primary btn-header" href="https://solwhalelabs.github.io/solwhale-watch-pay/">Get SolWhale Watch</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open source &middot; MVP v0.1</p>
+          <h1 id="hero-title">Spot large Solana transfers <span class="grad">in finalized blocks</span></h1>
+          <p class="lead">SolWhale Watch is an open-source, read-only scanner. It reads real finalized blocks from a public Solana RPC, finds large SOL and SPL-token transfers, and writes a JSONL feed, a Markdown summary and a self-contained HTML report.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://solwhalelabs.github.io/solwhale-watch-pay/">Get SolWhale Watch</a>
+            <a class="btn btn-secondary" href="https://github.com/solwhalelabs/solwhale-watch">View the code on GitHub</a>
+          </div>
+          <ul class="chips" aria-label="Key facts">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Read-only, no wallet</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Python standard library</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".16"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No API key required</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <img src="assets/watch-hero.svg" width="640" height="520" alt="Illustration: a friendly green whale beside a floating feed of transfers and a chart card." fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="what" class="section" aria-labelledby="what-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">What it does</span>
+          <h2 id="what-title">A sampler for whale movements</h2>
+          <p>Run it on your own machine. It scans a window of recent slots and writes everything to a local <code>out/</code> folder.</p>
+        </div>
+        <div class="grid grid-4">
+          <article class="card"><div class="card-body"><span class="icon mint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span><h3>Reads finalized blocks</h3><p>Uses <code>getSlot</code> and <code>getBlock</code> on a public Solana RPC. Vote and stake transactions are skipped.</p></div></article>
+          <article class="card"><div class="card-body"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h12M12 6l6 6-6 6"/><path d="M20 5v14"/></svg></span><h3>Finds large transfers</h3><p>Pairs the largest net outflow and inflow in each transaction, for SOL and SPL tokens, above your USD threshold.</p></div></article>
+          <article class="card"><div class="card-body"><span class="icon mint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5M4 19h16"/><path d="M8 15l3-4 3 2 4-6"/></svg></span><h3>Prices for local use</h3><p>Optional USD values come from the free Jupiter lite price API, for operator-only local reports. Use <code>--price-source none</code> for on-chain fields only.</p></div></article>
+          <article class="card"><div class="card-body"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7.5L20 9v11.5H7z"/><path d="M14.5 3.5V9H20"/><path d="M10 13h6M10 17h6"/></svg></span><h3>Writes reports</h3><p>A JSONL feed, a Markdown summary and a self-contained HTML report. Watch mode appends to a local alerts log.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-start" class="section section-soft" aria-labelledby="qs-title">
+      <div class="wrap split split-code">
+        <div>
+          <span class="kicker">Quick start</span>
+          <h2 id="qs-title">Run a scan in one command</h2>
+          <p class="lead">Python 3.9 or newer, standard library only. No API key required. Generated reports land in <code>out/</code>, which is gitignored.</p>
+          <div class="actions"><a class="btn btn-secondary" href="https://github.com/solwhalelabs/solwhale-watch#quick-start">Read the README</a></div>
+        </div>
+        <pre class="codeblock"><code><span class="c"># one scan (operator-only if priced)</span>
+python3 whalewatch.py --slots 20 --min-usd 100000 --out out
+
+<span class="c"># on-chain fields only, no USD</span>
+python3 whalewatch.py --price-source none --slots 20 --out out
+
+<span class="c"># loop, appends out/alerts.log</span>
+python3 whalewatch.py --watch --slots 10 --min-usd 250000
+
+<span class="c"># unit tests</span>
+python3 -m unittest discover -s tests</code></pre>
+      </div>
+    </section>
+
+    <section id="limits" class="section" aria-labelledby="limits-title">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Honest limitations</span>
+          <h2 id="limits-title">What it is, and what it is not</h2>
+          <p>SolWhale Watch is a prototype. It samples the chain; it is not a full indexer.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card"><div class="card-body"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 7h10v10H7z"/><path d="M4 12h3M17 12h3M12 4v3M12 17v3"/></svg></span><h3>Heuristic detection</h3><p>Swaps, internal moves between one entity&rsquo;s own accounts, and DEX routing can appear as transfers.</p></div></article>
+          <article class="card"><div class="card-body"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>A sampler, not an indexer</h3><p>It scans recent slots on a public RPC at about one block every 1 to 3 seconds. Full coverage needs a keyed RPC or a geyser feed.</p></div></article>
+          <article class="card"><div class="card-body"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 7.5l-8.5 9-4-4"/><path d="M3.5 12.5l4 4"/></svg></span><h3>No labels bundled</h3><p>No exchange or fund names are included. Add your own mapping if you have verified ones.</p></div></article>
+        </div>
+        <div class="callout">
+          <span class="icon mint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <p><strong>Read-only by design.</strong> There is no wallet, signing, approval or deposit anywhere in the code. Jupiter-priced reports are for the operator only; see the README for the data terms. Not financial advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reports" class="section section-band" aria-labelledby="reports-title">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2 id="reports-title">Prefer a ready-made report?</h2>
+            <p>SolWhale Watch also sells one-off wallet and token reports from public Solana data, delivered by email. No wallet connect. Not financial advice.</p>
+          </div>
+          <a class="btn btn-primary" href="https://solwhalelabs.github.io/solwhale-watch-pay/">Get SolWhale Watch</a>
+        </div>
+        <div class="grid grid-2 after-band">
+          <article class="card"><div class="card-body"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15"/></svg></span><h3>Open source under MIT</h3><p>Copyright 2026 SolWhale Labs. Read, run and fork the scanner.</p><a class="card-link" href="https://github.com/solwhalelabs/solwhale-watch">github.com/solwhalelabs/solwhale-watch<span aria-hidden="true"> &rarr;</span></a></div></article>
+          <article class="card"><div class="card-body"><span class="icon mint"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span><h3>Tip jar</h3><p>Tips are voluntary and support open-source tools; no perks or returns.</p><a class="card-link" href="tip/">Open the tip jar<span aria-hidden="true"> &rarr;</span></a></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="https://solwhalelabs.github.io/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g2)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+          <p>Free checkers and paid one-off reports from public Solana data. No wallet connect. Not financial advice.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="f-products">
+          <h2 id="f-products">Products</h2>
+          <ul>
+            <li><a href="https://solwhalelabs.github.io/solwhale-watch-pay/">SolWhale Watch reports</a></li>
+            <li><a href="https://solwhalelabs.github.io/solwhale-watch/">SolWhale Watch scanner</a></li>
+            <li><a href="https://solwhalelabs.github.io/sol-token-check/">sol-token-check</a></li>
+            <li><a href="https://solwhalelabs.github.io/autocall/">AutoCall (devnet demo)</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-source">
+          <h2 id="f-source">Open source</h2>
+          <ul>
+            <li><a href="https://github.com/solwhalelabs">SolWhale Labs on GitHub</a></li>
+            <li><a href="https://github.com/solwhalelabs/solwhale-watch">solwhale-watch</a></li>
+            <li><a href="https://github.com/solwhalelabs/solwhale-watch-pay">solwhale-watch-pay</a></li>
+            <li><a href="https://github.com/solwhalelabs/sol-token-check">sol-token-check</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-community">
+          <h2 id="f-community">Community</h2>
+          <ul>
+            <li><a href="https://x.com/sks1578">X</a></li>
+            <li><a href="https://solwhalelabs.hashnode.dev">Hashnode blog</a></li>
+            <li><a href="https://solwhalelabs.github.io/solwhale-watch/tip/">Tip jar</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SolWhale Labs. Open-source tools under the MIT License.</p>
+        <p class="nfa">Not financial advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/theme-toggle.js" defer></script>
+</body>
+</html>

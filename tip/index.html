@@ -4,43 +4,83 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tip jar - SolWhale Labs</title>
-  <style>
-    :root { color-scheme: light; }
-    body {
-      margin: 0;
-      padding: 2rem 1.25rem;
-      font-family: system-ui, -apple-system, Segoe UI, sans-serif;
-      line-height: 1.5;
-      color: #111;
-      background: #fff;
-      max-width: 40rem;
-    }
-    h1 { font-size: 1.5rem; margin: 0 0 1rem; }
-    h2 { font-size: 1.1rem; margin: 1.5rem 0 0.5rem; }
-    p { margin: 0 0 1rem; }
-    pre {
-      margin: 0 0 1rem;
-      padding: 0.75rem 0.9rem;
-      background: #f4f4f4;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      overflow-x: auto;
-      user-select: all;
-      -webkit-user-select: all;
-    }
-    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.95rem; word-break: break-all; }
-    img { display: block; margin: 0 0 1rem; image-rendering: pixelated; }
-    a { color: #0b57d0; }
-  </style>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <script src="../assets/theme-init.js"></script>
+  <link rel="stylesheet" href="../assets/swl.css">
 </head>
 <body>
-  <h1>Tip jar</h1>
-  <p>Tips are voluntary and support open-source tools; no perks or returns.</p>
-  <h2>SOL (Solana)</h2>
-  <pre><code>EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H</code></pre>
-  <p><img src="tip-sol-qr.png" alt="QR code for the SOL tip address" width="160" height="160"></p>
-  <h2>Optional EVM</h2>
-  <pre><code>0x672791c02ff009e8ba37A4C59ed9E2e0F67D201d</code></pre>
-  <p><a href="https://github.com/solwhalelabs">github.com/solwhalelabs</a></p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="https://solwhalelabs.github.io/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g1)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+      <nav class="nav" aria-label="Primary"><a href="../">SolWhale Watch</a></nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme" hidden><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="hero">
+    <div class="wrap-narrow">
+      <h1>Tip jar</h1>
+      <p class="lead">Tips are voluntary and support open-source tools; no perks or returns.</p>
+      <div class="donate-grid">
+        <article class="donate-item">
+          <div class="donate-top">
+            <div class="qr"><img src="tip-sol-qr.png" alt="QR code for the SOL tip address" width="160" height="160"></div>
+            <div class="donate-copy"><h2>SOL (Solana)</h2><p class="fine">Scan with your own wallet, or copy the address below.</p></div>
+          </div>
+          <p class="addr"><code>EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H</code></p>
+        </article>
+        <article class="donate-item">
+          <div class="donate-copy"><h2>Optional EVM</h2></div>
+          <p class="addr"><code>0x672791c02ff009e8ba37A4C59ed9E2e0F67D201d</code></p>
+        </article>
+      </div>
+      <p class="fine"><a href="https://github.com/solwhalelabs">github.com/solwhalelabs</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="https://solwhalelabs.github.io/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g2)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+          <p>Free checkers and paid one-off reports from public Solana data. No wallet connect. Not financial advice.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="f-products">
+          <h2 id="f-products">Products</h2>
+          <ul>
+            <li><a href="https://solwhalelabs.github.io/solwhale-watch-pay/">SolWhale Watch reports</a></li>
+            <li><a href="https://solwhalelabs.github.io/solwhale-watch/">SolWhale Watch scanner</a></li>
+            <li><a href="https://solwhalelabs.github.io/sol-token-check/">sol-token-check</a></li>
+            <li><a href="https://solwhalelabs.github.io/autocall/">AutoCall (devnet demo)</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-source">
+          <h2 id="f-source">Open source</h2>
+          <ul>
+            <li><a href="https://github.com/solwhalelabs">SolWhale Labs on GitHub</a></li>
+            <li><a href="https://github.com/solwhalelabs/solwhale-watch">solwhale-watch</a></li>
+            <li><a href="https://github.com/solwhalelabs/solwhale-watch-pay">solwhale-watch-pay</a></li>
+            <li><a href="https://github.com/solwhalelabs/sol-token-check">sol-token-check</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="f-community">
+          <h2 id="f-community">Community</h2>
+          <ul>
+            <li><a href="https://x.com/sks1578">X</a></li>
+            <li><a href="https://solwhalelabs.hashnode.dev">Hashnode blog</a></li>
+            <li><a href="https://solwhalelabs.github.io/solwhale-watch/tip/">Tip jar</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SolWhale Labs. Open-source tools under the MIT License.</p>
+        <p class="nfa">Not financial advice.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/theme-toggle.js" defer></script>
 </body>
 </html>
