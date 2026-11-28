@@ -1,0 +1,20 @@
+/* Tip page only: QR and address blocks. Kept out of swl.css so every other page, and Token Check's strict-CSP copy, stays free of tip styling. */
+/* donate */
+.donate-grid { display: grid; gap: var(--s-5); grid-template-columns: 1fr; }
+@media (min-width: 860px) { .donate-grid { grid-template-columns: 1fr 1fr; } }
+.donate-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--s-5); box-shadow: var(--shadow-sm); }
+.donate-top { display: flex; gap: var(--s-5); align-items: flex-start; flex-wrap: wrap; }
+.donate-copy { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: var(--s-3); }
+.donate-copy h3 { font-size: var(--fs-xl); }
+.donate-copy .fine { margin: 0; }
+.donate-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.qr { background: #fff; border-radius: 14px; padding: 10px; border: 1px solid var(--line); flex: none; }
+.qr img { width: 132px; height: 132px; image-rendering: pixelated; }
+.addr { margin: var(--s-4) 0 0; font-family: var(--mono); font-size: var(--fs-sm); word-break: break-all; background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; color: var(--text-2); user-select: all; }
+.donate-copy h2 { font-size: var(--fs-xl); }
+.addr code { background: none; border: 0; padding: 0; }
+.qr img[src$=".png"] { width: 160px; height: 160px; }
+.donate-grid { align-items: start; }
+.donate-grid + .fine { margin-top: var(--s-5); }
+.tip-hero { display: grid; gap: var(--s-6); align-items: center; padding: var(--s-7) 0 var(--s-5); }
+@media (min-width: 800px) { .tip-hero { grid-template-columns: 1.1fr .9fr; gap: var(--s-8); } }

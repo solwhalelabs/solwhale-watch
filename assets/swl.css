@@ -359,3 +359,4 @@ details.note p, details.advanced p { color: var(--text-2); margin: 0 0 var(--s-4
 .steps-visual .num { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--purple-soft); font-weight: 800; margin-bottom: var(--s-3); }
 .steps-visual h3 { font-size: var(--fs-lg); margin: 0 0 var(--s-2); }
 .steps-visual p { margin: 0; color: var(--text-2); }
+.tool-hero .actions { margin-bottom: var(--s-5); }
