@@ -9,7 +9,7 @@ self-contained HTML report (`out/`).
 
 ## Licence
 
-MIT License, Copyright (c) 2026 sks1578. See [LICENSE](LICENSE).
+MIT License, Copyright (c) 2026 SolWhale Labs. See [LICENSE](LICENSE).
 
 ## Quick start
 ```bash
@@ -69,4 +69,4 @@ SOL (Solana): `AqonEmRNsrRY3tSimigHpj2zYRgAZEJy9H6HtvQxNEg6`
 
 Optional EVM: `0x8e0cdEf77A8e9514ae9408e524ed397F5Ea764ae`
 
-Tip page: https://sks1578.github.io/solwhale-watch/tip/
+Tip page: https://solwhalelabs.github.io/solwhale-watch/tip/
