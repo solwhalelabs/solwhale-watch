@@ -20,6 +20,18 @@ python3 -m unittest discover -s tests                          # unit tests
 ```
 Python 3.9+, standard library only. No API key required. Generated reports land in `out/`, which is gitignored; do not force-add it.
 
+**Install:** there is nothing to install and the package is not on PyPI. Clone it and run the script (Python 3.9 or newer):
+
+```bash
+git clone https://github.com/solwhalelabs/solwhale-watch.git && cd solwhale-watch && python3 whalewatch.py --price-source none --slots 20 --out out
+```
+
+That scans the last 20 finalized blocks with on-chain amounts only (no USD prices, so the output can be shared) and writes `out/events.jsonl`, `out/summary.md` and `out/report.html`. A run takes about 15 seconds on the default RPC node.
+
+![Terminal output of SolWhale Watch: 20 blocks scanned, and the top of the summary table with asset, amount, from, to, programs and transaction](docs/quickstart.png)
+
+The screenshot is the real output of that run on 4 Dec 2026, cropped to the first lines of `summary.md`. Without a price there is no size threshold for tokens, so many small-token moves are listed. Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Data sources (all free)
 | Source | Use | Key? |
 |---|---|---|
