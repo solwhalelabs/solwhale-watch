@@ -2,7 +2,7 @@
 """SolWhale Watch - open-source Solana whale-movement scanner.
 
 Pulls REAL finalized blocks from a Solana JSON-RPC endpoint, extracts large
-SOL and SPL-token balance movements, prices tokens with the free Jupiter lite price
+SOL and SPL-token balance movements, prices tokens with the Jupiter lite price
 API, and writes events.jsonl + summary.md + report.html.
 
 Python 3.9+ standard library only. No API key needed. No wallet, no signing, no
@@ -197,7 +197,7 @@ def write_outputs(res, outdir, rpc_label):
     else:
         lines.append(f"- Events (on-chain amounts only; no USD): {len(ev)}")
         lines.append("- USD columns omitted (--price-source none).")
-    lines += ["", "Heuristic: largest net outflow vs largest net inflow per transaction; may include internal/own-account moves. Not financial advice.", ""]
+    lines += ["", "Heuristic: largest net outflow vs largest net inflow per transaction; may include transfers between one entity's own accounts. Not financial advice.", ""]
     if priced:
         lines += ["| USD | Asset | Amount | From | To | Programs | Tx |", "|---|---|---|---|---|---|---|"]
         for e in ev[:25]:

@@ -28,7 +28,7 @@ That scans the last 20 finalized blocks with on-chain amounts only (no USD price
 
 ![Terminal output of SolWhale Watch: 20 blocks scanned, and the top of the summary table with asset, amount, from, to, programs and transaction](docs/quickstart.png)
 
-The screenshot is the real output of that run on 4 Dec 2026, cropped to the first lines of `summary.md`. Without a price there is no size threshold for tokens, so many small-token moves are listed. Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md).
+The screenshot is the real output of that run on 5 Dec 2026, cropped to the first lines of `summary.md`. Without a price there is no size threshold for tokens, so many small-token moves are listed. Contributing: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Data sources
 | Source | Use | Key? |

@@ -17,7 +17,7 @@ python3 whalewatch.py --slots 25 --min-usd 3000 --out out
 - Whale events (>= $3,000 threshold): 4, total $92,500
 - Unpriced token candidates skipped (never valued): 3
 
-Heuristic: largest net outflow vs largest net inflow per transaction; may include internal/own-account moves. Not financial advice.
+Heuristic: largest net outflow vs largest net inflow per transaction; may include transfers between one entity's own accounts. Not financial advice.
 
 Operator-only when priced with Jupiter: do not republish those USD figures.
 

@@ -36,7 +36,7 @@ Use `--sleep` to go slower if the RPC node rate-limits you.
 
 ## Where things are
 
-- `extract()` in `whalewatch.py` turns one transaction into SOL and token events. Its tests are in `tests/test_extract.py`; new cases usually go there, built with the `tx()` helper.
+- `extract()` in `whalewatch.py` turns one transaction into SOL and token events. Its tests are in `tests/test_extract.py`; new cases go there, built with the `tx()` helper.
 - `scan()` fetches blocks and applies thresholds, `write_outputs()` writes `events.jsonl`, `summary.md` and `report.html`, and `main()` holds the options.
 - `index.html`, `tip/` and `assets/` are the project page and tip page.
 

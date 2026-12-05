@@ -1,4 +1,4 @@
-/* Tip page only: QR and address blocks. Kept out of swl.css so every other page, and Token Check's strict-CSP copy, stays free of tip styling. */
+/* Tip page only: QR and address blocks. Kept out of swl.css so every other page, and Token Check's strict-CSP copy, does not pick up tip styling. */
 /* donate */
 .donate-grid { display: grid; gap: var(--s-5); grid-template-columns: 1fr; }
 @media (min-width: 860px) { .donate-grid { grid-template-columns: 1fr 1fr; } }
