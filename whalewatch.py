@@ -45,9 +45,9 @@ def rpc(url, method, params, retries=4):
                     return None
                 raise RuntimeError(d["error"])
             return d["result"]
-        except (urllib.error.URLError, RuntimeError, TimeoutError) as e:
+        except (urllib.error.URLError, RuntimeError, TimeoutError, json.JSONDecodeError) as e:
             time.sleep(1.5 * (i + 1))
-            last = e
+            last = RuntimeError("invalid JSON from RPC") if isinstance(e, json.JSONDecodeError) else e
     print(f"[warn] {method} failed: {last}", file=sys.stderr)
     return None
 
